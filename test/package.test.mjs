@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 
 const root = new URL('..', import.meta.url);
@@ -78,7 +78,27 @@ test('project essentials: README, LICENSE and CHANGELOG exist', () => {
 });
 
 test('no accidental artifacts are shipped', () => {
-  for (const name of ['node_modules', '.git', 'coverage']) {
+  const allowlist = new Set([
+    ...pkg.files,
+    'package.json',
+    'README.md',
+    'LICENSE',
+    'CHANGELOG.md',
+    'CONTRIBUTING.md',
+    'CODE_OF_CONDUCT.md',
+    'SECURITY.md',
+    '.git',
+    '.gitignore',
+    '.editorconfig',
+    '.gitattributes',
+    '.github',
+    'docs',
+    'test',
+  ]);
+  for (const name of readdirSync(root)) {
+    assert.ok(allowlist.has(name), `unexpected artifact at repo root: "${name}"`);
+  }
+  for (const name of ['node_modules', 'coverage']) {
     assert.ok(!existsSync(new URL(name, root)), `"${name}" must not exist in the repo`);
   }
 });
