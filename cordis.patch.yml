@@ -1,0 +1,4 @@
+# Bundle patch: insert this plugin as one row of the profile composition.
+- insert:
+    - id: dsh-codex-model-picker
+      name: dsh-codex-model-picker

@@ -5,29 +5,36 @@
 ![License](https://img.shields.io/github/license/Trajan-by/dsh-codex-model-picker)
 ![Node](https://img.shields.io/badge/node-%3E%3D20-339933?logo=nodedotjs&logoColor=white)
 
-Codex 椋庢牸鐨?DSH 搴曢儴妯″瀷閫夋嫨鏍忥細鎼滅储骞跺嬀閫夋ā鍨嬶紝鐢ㄥ僵铏圭偣闃垫粦杞ㄦ粦鍔ㄩ€夋嫨鎬濊€冨己搴︺€?
+Codex 风格的 DSH 底部模型选择栏：搜索并勾选模型，用彩虹点阵滑轨滑动选择思考强度。
+
 A Codex-style model picker for the DeepSeek Harness (DSH) composer: search and
 check a model, then slide a rainbow-dot slider to pick the reasoning effort.
 
-![棰勮](docs/preview.svg)
+![预览](docs/preview.svg)
 
-## 鍔熻兘 / Features
+## 功能 / Features
 
-- 瑙﹀彂鎸夐挳鏄剧ず褰撳墠妯″瀷鍚嶄笌鎬濊€冨己搴﹀窘鏍?- 寮瑰眰鍐呮悳绱㈡ā鍨嬶紙鍚嶇О / 渚涘簲鍟?/ id 鍧囧彲鍖归厤锛?- 妯″瀷鎸変緵搴斿晢鍒嗙粍锛岀粍鍙姌鍙狅紝褰撳墠妯″瀷甯?鉁?鍕鹃€?- 搴曢儴銆屾€濊€冨己搴︺€嶆粦杞細褰╄櫣鐐归樀杞ㄩ亾 + 鍚搁檮妗ｄ綅 + 瀹炴椂妗ｄ綅寰芥爣
-- 鎷栧姩婊戣建鏉炬墜鎻愪氦锛涙柟鍚戦敭 / Home / End 閫愭。锛孍nter / Space 绔嬪嵆鎻愪氦
-- 鏈?`auto` 妗ｄ綅鐨勬ā鍨嬫彁渚涚嫭绔嬨€岃嚜鍔ㄣ€嶆寜閽紱鍗曟。浣嶆樉绀洪潤鎬佹寜閽紝鏃犳。浣嶄笉鏄剧ず婊戣建
-- 閫夋嫨涓殑绛夊緟鍔ㄧ敾銆佸け璐ユ彁绀轰笌閲嶈瘯
-- 涓枃 / English 鍙岃鐣岄潰鏂囨
-- 鎸変細璇濋殧绂伙細姣忎釜浼氳瘽鐙珛淇濆瓨褰撳墠妯″瀷涓庢€濊€冨己搴?
-## 瀹夎 / Install
+- 触发按钮显示当前模型名与思考强度徽标
+- 弹层内搜索模型（名称 / 供应商 / id 均可匹配）
+- 模型按供应商分组，组可折叠，当前模型带 ✓ 勾选
+- 底部「思考强度」滑轨：彩虹点阵轨道 + 吸附档位 + 实时档位徽标
+- 拖动滑轨松手提交；方向键 / Home / End 逐档，Enter / Space 立即提交
+- 有 `auto` 档位的模型提供独立「自动」按钮；单档位显示静态按钮，无档位不显示滑轨
+- 选择中的等待动画、失败提示与重试
+- 中文 / English 双语界面文案
+- 按会话隔离：每个会话独立保存当前模型与思考强度
 
-鎶婃彃浠剁洰褰?link 杩?DSH profile锛屽苟鎶婃彃浠跺悕鍔犲叆 `dsh.profile.bundles`锛?
+## 安装 / Install
+
+把插件目录 link 进 DSH profile，并把插件名加入 `dsh.profile.bundles`：
+
 ```console
 cd "C:\Users\<you>\.dsh\profiles\desktop"
 npm install "link:D:/path/to/dsh-codex-model-picker"
 ```
 
-鐒跺悗缂栬緫 profile 鐨?`package.json`锛?
+然后编辑 profile 的 `package.json`：
+
 ```json
 {
   "dependencies": {
@@ -41,33 +48,42 @@ npm install "link:D:/path/to/dsh-codex-model-picker"
 }
 ```
 
-淇敼瀹㈡埛绔唬鐮佸悗锛岀偣 DSH 绐楀彛鍙充笂瑙掔殑鍒锋柊鎸夐挳鍗冲彲鐑洿鏂帮紝鏃犻渶閲嶅惎銆?
-## 鏇存柊 / Update
+修改客户端代码后，点 DSH 窗口右上角的刷新按钮即可热更新，无需重启。
 
-鏇挎崲鎻掍欢鐩綍鍐呭锛堟垨閲嶆柊 `npm install`锛夛紝鍐嶆寜涓€娆″埛鏂版寜閽€傜増鏈彉鏇磋
-[CHANGELOG](CHANGELOG.md)銆?
-## 鍗歌浇 / Uninstall
+## 更新 / Update
 
-浠?`dsh.profile.bundles` 绉婚櫎 `"dsh-codex-model-picker"`锛屽苟鍦?profile 鐩綍鎵ц
-`npm uninstall dsh-codex-model-picker`锛屽埛鏂伴〉闈㈠嵆鍙仮澶嶉粯璁ゆā鍨嬮€夋嫨鍣ㄣ€?
-## 鍏煎鎬?/ Compatibility
+替换插件目录内容（或重新 `npm install`），再按一次刷新按钮。版本变更见
+[CHANGELOG](CHANGELOG.md)。
 
-- 瀹夸富锛欴eepSeek Harness锛堝惈 `@deepseek-ai/dsh-client-ui-slots`銆?  `@deepseek-ai/dsh-client-ui-model-selection`銆乣@deepseek-ai/dsh-client-locale` 鐨勫鎴风妯″潡鍥撅級
-- 鎺ㄧ悊妗ｄ綅鐢辨ā鍨嬬洰褰曞姩鎬佹彁渚涳紙濡?off / low / high / max锛夛紝鎻掍欢涓嶅啓姝绘。浣嶈〃
-- Node.js 鈮?20 浠呯敤浜庡紑鍙戞祴璇曪紱鎻掍欢鏈綋鍦ㄦ祻瑙堝櫒杩愯
+## 卸载 / Uninstall
 
-## 寮€鍙戜笌娴嬭瘯 / Development
+从 `dsh.profile.bundles` 移除 `"dsh-codex-model-picker"`，并在 profile 目录执行
+`npm uninstall dsh-codex-model-picker`，刷新页面即可恢复默认模型选择器。
 
-闆朵緷璧栵紝娴嬭瘯浣跨敤 Node 鍐呯疆娴嬭瘯杩愯鍣細
+## 兼容性 / Compatibility
+
+- 宿主：DeepSeek Harness（含 `@deepseek-ai/dsh-client-ui-slots`、
+  `@deepseek-ai/dsh-client-ui-model-selection`、`@deepseek-ai/dsh-client-locale` 的客户端模块图）
+- 推理档位由模型目录动态提供（如 off / low / high / max），插件不写死档位表
+- Node.js ≥ 20 仅用于开发测试；插件本体在浏览器运行
+
+## 开发与测试 / Development
+
+零依赖，测试使用 Node 内置测试运行器：
 
 ```console
-npm run check   # 璇硶妫€鏌ワ紙index.js / client.js锛?npm test        # node --test锛氶€昏緫鐧界洅娴嬭瘯 + 鎻掍欢鎺ョ嚎 + 鍖呭厓鏁版嵁
+npm run check   # 语法检查（index.js / client.js）
+npm test        # node --test：逻辑白盒测试 + 插件接线 + 包元数据
 ```
 
-娴嬭瘯閫氳繃涓€涓?Node vm 鐜鍔犺浇 `client.js`锛坄__DSH_CODEX_TEST__` 瀵煎嚭绾嚱鏁帮級锛?涓嶄緷璧栨祻瑙堝櫒銆?
-## 鍙備笌璐＄尞 / Contributing
+测试通过一个 Node vm 环境加载 `client.js`（`__DSH_CODEX_TEST__` 导出纯函数），
+不依赖浏览器。
 
-娆㈣繋鎻愪氦 issue 涓?PR锛岃瑙?[CONTRIBUTING.md](CONTRIBUTING.md)锛?绀惧尯琛屼负瑙勮寖瑙?[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)銆?
+## 参与贡献 / Contributing
+
+欢迎提交 issue 与 PR，详见 [CONTRIBUTING.md](CONTRIBUTING.md)；
+社区行为规范见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
+
 ## License
 
 [MIT](LICENSE)
